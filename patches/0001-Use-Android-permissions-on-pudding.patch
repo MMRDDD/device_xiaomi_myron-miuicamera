@@ -1,0 +1,36 @@
+From: buildbot <noreply@github.com>
+Subject: [PATCH] Use Android permissions on pudding
+
+diff --git a/smali_classes4/Te/c.smali b/smali_classes4/Te/c.smali
+--- a/smali_classes4/Te/c.smali
++++ b/smali_classes4/Te/c.smali
+@@ -1030,26 +1030,9 @@
+ .method public final B0()Z
+     .locals 1
+
+-    invoke-static {}, LAe/b;->k()Z
+-
+-    move-result v0
+-
+-    if-eqz v0, :cond_0
+-
+-    invoke-virtual {p0}, LTe/c;->H()Z
+-
+-    move-result p0
+-
+-    if-eqz p0, :cond_0
+-
+-    const/4 p0, 0x1
+-
+-    return p0
+-
+-    :cond_0
+-    const/4 p0, 0x0
+-
+-    return p0
++    const/4 v0, 0x0
++
++    return v0
+ .end method
+
+ .method public final B1(Z)Z

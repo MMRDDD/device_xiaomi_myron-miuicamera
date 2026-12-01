@@ -1,25 +1,19 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CN MrLin <cnmrlin@users.noreply.github.com>
 Date: Sat, 3 Oct 2026 00:00:00 +0800
 Subject: [PATCH] Preserve ZoomMap buffer dimensions
 
-Set camera output usage on the ZoomMap consumer before creating its surface.
-This keeps CameraService from rounding its private dimensions to a standard
-preview size, which causes the full-screen SAT preview to fail in OFE.
+diff --git a/smali_classes4/m9/j.smali b/smali_classes4/m9/j.smali
+--- a/smali_classes4/m9/j.smali
++++ b/smali_classes4/m9/j.smali
+@@ -1006,6 +1006,8 @@
 
----
-diff --git a/smali/i9/h.smali b/smali/i9/h.smali
---- a/smali/i9/h.smali
-+++ b/smali/i9/h.smali
-@@ -978,6 +978,8 @@
- 
      invoke-virtual {v0, v1, v2}, Landroid/graphics/SurfaceTexture;->setDefaultBufferSize(II)V
- 
+
 +    invoke-static {v0}, Lcom/android/camera/compat/ZoomMapUsage;->apply(Landroid/graphics/SurfaceTexture;)V
 +
      new-instance v0, Landroid/view/Surface;
- 
-     iget-object v1, p0, Li9/h;->a:Landroid/graphics/SurfaceTexture;
+
+     iget-object v1, p0, Lm9/j;->a:Landroid/graphics/SurfaceTexture;
 diff --git a/smali/com/android/camera/compat/ZoomMapUsage.smali b/smali/com/android/camera/compat/ZoomMapUsage.smali
 new file mode 100644
 --- /dev/null
