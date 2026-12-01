@@ -10,9 +10,11 @@ from subprocess import run
 from tempfile import TemporaryDirectory
 
 from extract_utils.fixups_blob import (
+    BlobFixupCtx,
     blob_fixup,
     blob_fixups_user_type,
 )
+from extract_utils.file import File
 from extract_utils.fixups_lib import (
     lib_fixups,
 )
@@ -26,6 +28,11 @@ namespace_imports = [
     'device/xiaomi/pudding-miuicamera',
 ]
 
+
+def apply_launcher_overlay(ctx: BlobFixupCtx, file: File, file_path: str, **_kwargs):
+    blob_fixup().apktool_patch('patches/launcher').run(ctx, file, file_path)
+
+
 blob_fixups: blob_fixups_user_type = {
     'system/lib64/libcamera_algoup_jni.xiaomi.so': blob_fixup()
         .add_needed('libgui_shim_miuicamera.so')
@@ -35,7 +42,8 @@ blob_fixups: blob_fixups_user_type = {
     'system/lib64/libmicampostproc_client.so': blob_fixup()
         .remove_needed('libhidltransport.so'),
     'system/priv-app/MiuiCamera/MiuiCamera.apk': blob_fixup()
-        .apktool_patch('patches'),
+        .apktool_patch('patches')
+        .call(apply_launcher_overlay, need_tmp_dir=False),
 }  # fmt: skip
 
 module = ExtractUtilsModule(

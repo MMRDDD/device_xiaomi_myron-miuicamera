@@ -8,6 +8,10 @@ PUDDING_MIUICAMERA_PATH := device/xiaomi/pudding-miuicamera
 
 $(call inherit-product, $(PUDDING_MIUICAMERA_PATH)/prebuilts/pudding-miuicamera-vendor.mk)
 
+# Camera icon overlay
+PRODUCT_PACKAGES += \
+    MiuiCameraIconOverlayPudding
+
 # Hypsys_system
 PRODUCT_PACKAGES += \
     vendor.xiaomi.hardware.misys-service
